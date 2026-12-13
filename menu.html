@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Kopi Kita</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="navbar">
+    <a class="brand" href="index.html">☕ kopi<span>kita.</span></a>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <nav id="navLinks">
+        <a href="index.html">Beranda</a>
+        <a class="active" href="menu.html">Menu</a>
+        <a href="checkout.html">Pesanan <span id="cartCount">0</span></a>
+        <a href="riwayat.html">Riwayat</a>
+    </nav>
+</header>
+
+<main class="page-main">
+    <section class="page-intro">
+        <p class="eyebrow">MENU KAMI</p>
+        <h1>Ada yang cocok<br><em>buat suasana kamu.</em></h1>
+        <p>Pilih minuman favoritmu.</p>
+    </section>
+
+    <input type="search" id="searchMenu" placeholder="Cari menu kopi...">
+    <div class="product-grid" id="allProducts"></div>
+</main>
+
+<footer>
+    <h3>☕ kopi<span>kita.</span></h3>
+    <small>© 2026 Kopi Kita</small>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi Kita - Teman Ngopi</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="navbar">
+    <a class="brand" href="index.html">☕ kopi<span>kita.</span></a>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <nav id="navLinks">
+        <a class="active" href="index.html">Beranda</a>
+        <a href="menu.html">Menu</a>
+        <a href="checkout.html">Pesanan <span id="cartCount">0</span></a>
+        <a href="riwayat.html">Riwayat</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div>
+            <p class="eyebrow">NGOPI DULU, BARU LANJUT</p>
+            <h1>Teman kecil untuk<br><em>hari yang panjang.</em></h1>
+            <p class="description">
+                Kopi yang dibuat dengan sederhana, rasa yang bikin betah.
+                Pilih favoritmu dan pesan tanpa ribet.
+            </p>
+            <a href="menu.html" class="btn">Lihat Menu →</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85" alt="Kopi">
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="eyebrow">PILIHAN HARI INI</p>
+        <h2>Yang sering dipesan</h2>
+        <div class="product-grid" id="popularProducts"></div>
+    </section>
+
+    <section class="story">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=85" alt="Kedai kopi">
+        <div>
+            <p class="eyebrow">CERITA KOPI KITA</p>
+            <h2>Bukan cuma soal kopi,<br><em>tapi soal jeda.</em></h2>
+            <p>Kopi Kita hadir untuk menemani aktivitas kamu, dari pagi yang sibuk sampai sore yang santai.</p>
+            <a href="menu.html" class="btn">Cari Kopi Favorit</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <h3>☕ kopi<span>kita.</span></h3>
+    <p>Teman ngopi setiap hari.</p>
+    <small>© 2026 Kopi Kita</small>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

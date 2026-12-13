@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Kopi Kita</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">☕ kopi<span>kita.</span></div>
+
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="menu.html">Menu</a>
+        <a href="checkout.html">Pesanan</a>
+        <a href="riwayat.html">Riwayat</a>
+    </nav>
+</header>
+
+<main class="page-main">
+    <p class="eyebrow">CATATAN NGOPI</p>
+
+    <h1 class="page-title">
+        Riwayat <em>Pesanan.</em>
+    </h1>
+
+    <section class="panel">
+        <div class="panel-title">
+            <h2>Riwayat Transaksi</h2>
+
+            <button class="btn btn-outline" onclick="hapusRiwayat()">
+                Hapus Riwayat
+            </button>
+        </div>
+
+        <div id="historyList"></div>
+    </section>
+</main>
+
+<footer>
+    <h3>☕ kopi<span>kita.</span></h3>
+    <p>Teman ngopi setiap hari.</p>
+</footer>
+
+<script>
+const namaProduk = {
+    1: "Kopi Susu Kita",
+    2: "Americano",
+    3: "Cafe Latte",
+    4: "Caramel Macchiato",
+    5: "Matcha Latte",
+    6: "Chocolate"
+};
+
+function formatRupiah(angka) {
+    return "Rp" + Number(angka).toLocaleString("id-ID");
+}
+
+function tampilkanRiwayat() {
+    const area = document.getElementById("historyList");
+
+    const riwayat = JSON.parse(
+        localStorage.getItem("kopikita_history") || "[]"
+    );
+
+    if (riwayat.length === 0) {
+        area.innerHTML = `
+            <p class="empty">
+                Belum ada transaksi yang tersimpan.
+                Silakan lakukan pemesanan terlebih dahulu.
+            </p>
+        `;
+        return;
+    }
+
+    area.innerHTML = riwayat.map(order => {
+        const daftarMenu = order.items.map(item => {
+            return `${namaProduk[item.id] || "Produk"} (${item.qty}x)`;
+        }).join(", ");
+
+        return `
+            <div class="history-item">
+                <h3>${order.name}</h3>
+
+                <p>Tanggal: ${order.date}</p>
+                <p>Nomor WhatsApp: ${order.phone}</p>
+                <p>Pesanan: ${daftarMenu}</p>
+                <p>Pembayaran: ${order.payment}</p>
+
+                <p>
+                    Total:
+                    <strong>${formatRupiah(order.total)}</strong>
+                </p>
+
+                ${order.payment === "Tunai"
+                    ? `<p>Kembalian: ${formatRupiah(order.change)}</p>`
+                    : ""}
+
+                <p>Catatan: ${order.note || "-"}</p>
+            </div>
+        `;
+    }).join("");
+}
+
+function hapusRiwayat() {
+    if (confirm("Apakah kamu yakin ingin menghapus semua riwayat?")) {
+        localStorage.removeItem("kopikita_history");
+        tampilkanRiwayat();
+    }
+}
+
+document.addEventListener("DOMContentLoaded", tampilkanRiwayat);
+</script>
+
+</body>
+</html>
